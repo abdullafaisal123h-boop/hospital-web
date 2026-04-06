@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Pay Bill - Patient Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-content">
+    <div class="content-header">
+        <h1>Pay Bill</h1>
+        <a href="{{ url_for('patient_bills') }}" class="btn btn-secondary">Back to Bills</a>
+    </div>
+    
+    <div class="payment-container">
+        <div class="bill-summary">
+            <h2>Bill Summary</h2>
+            <div class="bill-details">
+                <p><strong>Bill ID:</strong> {{ bill.billing_id }}</p>
+                <p><strong>Amount:</strong> ${{ "%.2f"|format(bill.net_payable) }}</p>
+                <p><strong>Status:</strong> {{ bill.status }}</p>
+            </div>
+        </div>
+        
+        <div class="payment-form">
+            <h2>Payment Information</h2>
+            
+            <form method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="payment_method">Payment Method</label>
+                    <select id="payment_method" name="payment_method" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Debit Card">Debit Card</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="card_holder">Card Holder Name</label>
+                    <input type="text" id="card_holder" name="card_holder" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="card_number">Card Number</label>
+                    <input type="text" id="card_number" name="card_number" required placeholder="Enter full card number">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" name="expiry" required placeholder="MM/YY">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" name="cvv" required placeholder="123">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">Confirm Payment</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

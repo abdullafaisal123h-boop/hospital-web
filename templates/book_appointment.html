@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment - Patient Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-content">
+    <div class="content-header">
+        <h1>Book Appointment</h1>
+        <a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    
+    <div class="form-container">
+        <form method="POST" class="booking-form">
+            <div class="form-group">
+                <label for="doctor_id">Doctor</label>
+                <select id="doctor_id" name="doctor_id" required onchange="updateFee()">
+                    <option value="">Select Doctor</option>
+                    {% for doctor in doctors %}
+                    <option value="{{ doctor.doctor_id }}" data-fee="{{ doctor.consultation_fee }}">
+                        {{ doctor.name }} - {{ doctor.specialty }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="day">Day</label>
+                <select id="day" name="day" required onchange="updateTimeSlots()">
+                    <option value="">Select Day</option>
+                    {% for day in days %}
+                    <option value="{{ day }}">{{ day }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="time_slot">Time Slot</label>
+                <select id="time_slot" name="time_slot" required>
+                    <option value="">Select Time Slot</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="fee_display">Consultation Fee</label>
+                <input type="text" id="fee_display" readonly value="$0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="reason">Reason / Notes</label>
+                <textarea id="reason" name="reason" rows="4" required placeholder="Please describe your symptoms or reason for visit"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full">Book Appointment</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function updateFee() {
+    const doctorSelect = document.getElementById('doctor_id');
+    const feeDisplay = document.getElementById('fee_display');
+    const selectedOption = doctorSelect.options[doctorSelect.selectedIndex];
+    const fee = selectedOption.getAttribute('data-fee') || 0;
+    feeDisplay.value = '$' + parseFloat(fee).toFixed(2);
+}
+
+function updateTimeSlots() {
+    const doctorSelect = document.getElementById('doctor_id');
+    const daySelect = document.getElementById('day');
+    const timeSlotSelect = document.getElementById('time_slot');
+    
+    if (!doctorSelect.value || !daySelect.value) {
+        timeSlotSelect.innerHTML = '<option value="">Select Time Slot</option>';
+        return;
+    }
+    
+    fetch(`/api/available_slots?doctor_id=${doctorSelect.value}&day=${daySelect.value}`)
+        .then(response => response.json())
+        .then(slots => {
+            timeSlotSelect.innerHTML = '<option value="">Select Time Slot</option>';
+            slots.forEach(slot => {
+                const option = document.createElement('option');
+                option.value = slot;
+                option.textContent = slot;
+                timeSlotSelect.appendChild(option);
+            });
+        });
+}
+</script>
+{% endblock %}

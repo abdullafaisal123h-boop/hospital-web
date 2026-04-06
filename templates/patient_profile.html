@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Patient Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-content">
+    <div class="content-header">
+        <h1>My Profile</h1>
+        <a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    
+    <div class="profile-container">
+        <div class="profile-card">
+            <h2>Personal Information</h2>
+            
+            <div class="profile-info">
+                <div class="info-item">
+                    <label>Patient Name:</label>
+                    <span>{{ patient.first_name }} {{ patient.last_name }}</span>
+                </div>
+                
+                <div class="info-item">
+                    <label>Date of Birth:</label>
+                    <span>{{ patient.dob }}</span>
+                </div>
+                
+                <div class="info-item">
+                    <label>Gender:</label>
+                    <span>{{ 'Male' if patient.gender == 'M' else 'Female' }}</span>
+                </div>
+                
+                <div class="info-item">
+                    <label>Phone:</label>
+                    <span>{{ patient.phone }}</span>
+                </div>
+                
+                <div class="info-item">
+                    <label>Email:</label>
+                    <span>{{ patient.email }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

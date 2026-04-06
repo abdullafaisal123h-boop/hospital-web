@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Receipt - Horizon Care{% endblock %}
+
+{% block content %}
+<div class="dashboard-content">
+    <div class="content-header">
+        <h1>Payment Receipt</h1>
+        <a href="{{ url_for('patient_bills') }}" class="btn btn-secondary">Back to Bills</a>
+    </div>
+    
+    <div class="receipt-container">
+        <div class="receipt-card">
+            <div class="receipt-header">
+                <h2>Horizon Care</h2>
+                <p>123 Health Avenue<br>Healthcare City, HC 45678<br>Phone: +201234567890</p>
+            </div>
+            
+            <div class="receipt-body">
+                <h3>Payment Receipt</h3>
+                
+                <div class="receipt-details">
+                    <div class="detail-row">
+                        <span class="label">Receipt No:</span>
+                        <span class="value">{{ ref }}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="label">Billing ID:</span>
+                        <span class="value">{{ billing_id }}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="label">Date:</span>
+                        <span class="value">{{ date }}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="label">Payment Method:</span>
+                        <span class="value">{{ method }}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="label">Card Holder:</span>
+                        <span class="value">{{ holder }}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="label">Card Last 4:</span>
+                        <span class="value">****{{ last4 }}</span>
+                    </div>
+                    
+                    <div class="detail-row total">
+                        <span class="label">Amount Paid:</span>
+                        <span class="value">${{ "%.2f"|format(amount) }}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="label">Status:</span>
+                        <span class="value status-paid">Paid</span>
+                    </div>
+                </div>
+                
+                <p class="thank-you">Thank you for choosing Horizon Care. Below are the details of your transaction.</p>
+            </div>
+        </div>
+        
+        <div class="receipt-actions">
+            <button onclick="window.print()" class="btn btn-primary">Print Receipt</button>
+            <button onclick="downloadReceipt()" class="btn btn-secondary">Download as Text</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function downloadReceipt() {
+    const receiptText = `
+Horizon Care
+
+123 Health Avenue
+Healthcare City, HC 45678
+Phone: +201234567890
+
+Payment Receipt
+
+Receipt No: {{ ref }}
+Billing ID: {{ billing_id }}
+Date: {{ date }}
+Payment Method: {{ method }}
+Card Holder: {{ holder }}
+Card Last 4: ****{{ last4 }}
+Amount Paid: ${{ "%.2f"|format(amount) }}
+Status: Paid
+
+Thank you for choosing Horizon Care. Below are the details of your transaction.
+    `.trim();
+    
+    const blob = new Blob([receiptText], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'payment_receipt.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+</script>
+{% endblock %}

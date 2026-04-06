@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Horizon Care - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <span class="eyebrow">Trusted Care, Smarter Workflow</span>
+        <h1>Horizon Care</h1>
+        <p class="hero-subtitle">Hospital Management System for patients, doctors, and administrators.</p>
+        <p class="hero-description">Streamline appointments, billing, and patient records with a modern and intuitive hospital web portal.</p>
+        
+        <div class="hero-buttons">
+            <a href="{{ url_for('login', role='admin') }}" class="btn btn-primary">Admin Login</a>
+            <a href="{{ url_for('login', role='patient') }}" class="btn btn-secondary">Patient Login</a>
+            <a href="{{ url_for('signup') }}" class="btn btn-outline">Sign Up Now</a>
+        </div>
+    </div>
+    
+    <div class="hero-visual">
+        <div class="hero-card">
+            <div class="hero-card-header">
+                <span>Quick Actions</span>
+                <strong>Book, manage, pay</strong>
+            </div>
+            <div class="hero-card-body">
+                <div class="hero-stat">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Patient satisfaction</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support coverage</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number">5.0</span>
+                    <span class="stat-label">Service rating</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+</div>
+
+<section class="features-section">
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Smart Appointments</h3>
+            <p>Book, track, and manage appointments with ease through one unified dashboard.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Patient Records</h3>
+            <p>Access patient profiles, medical history, and billing data securely from any device.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Secure Billing</h3>
+            <p>Process payments and generate receipts automatically with fast checkout flow.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

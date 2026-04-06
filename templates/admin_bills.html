@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Bills - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-content">
+    <div class="content-header">
+        <h1>Bills</h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Bill ID</th>
+                    <th>Patient</th>
+                    <th>Total</th>
+                    <th>Net Payable</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bill in bills %}
+                <tr>
+                    <td>{{ bill.billing_id }}</td>
+                    <td>{{ bill.patient_name }}</td>
+                    <td>${{ "%.2f"|format(bill.total_cost) }}</td>
+                    <td>${{ "%.2f"|format(bill.net_payable) }}</td>
+                    <td><span class="status status-{{ bill.status.lower() }}">{{ bill.status }}</span></td>
+                    <td>{{ bill.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
